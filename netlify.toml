@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # NEXT_PUBLIC_* values are intentionally public: Next.js inlines them into the
+  # browser bundle, and the Supabase anon key is meant to be exposed (access is
+  # enforced by Row Level Security). Skip them in Netlify's secrets scan.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY"
